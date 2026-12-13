@@ -1,7 +1,15 @@
+import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
 }
+val localProps = Properties().apply {
+    val file = rootProject.layout.projectDirectory.file("local.properties")
+    val teks = providers.fileContents(file).asText
+    if (teks.isPresent) load(teks.get().reader())
+}
+val supabaseUrl: String = localProps.getProperty("SUPABASE_URL", "")
+val supabaseKey: String = localProps.getProperty("SUPABASE_KEY", "")
 
 android {
     namespace = "com.example.tommy_3tib"
@@ -17,6 +25,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
+        buildConfigField("String", "SUPABASE_KEY", "\"$supabaseKey\"")
     }
 
     buildTypes {
@@ -32,10 +42,14 @@ android {
     }
     buildFeatures{
         viewBinding = true
+        buildConfig = true
     }
 }
 
 dependencies {
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
     implementation("com.github.bumptech.glide:glide:4.16.0")
     implementation("androidx.gridlayout:gridlayout:1.0.0")
     implementation("androidx.viewpager2:viewpager2:1.1.0")

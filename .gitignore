@@ -13,3 +13,13 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Sisa alat Node/Supabase, bukan bagian aplikasi Android
+.agents/
+node_modules/
+package.json
+package-lock.json
+skills-lock.json
+
+# Backup perbaikan sebelumnya
+_backup_sebelum_perbaikan/

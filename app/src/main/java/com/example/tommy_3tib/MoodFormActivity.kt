@@ -1,21 +1,33 @@
 package com.example.tommy_3tib
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import com.example.tommy_3tib.data.AppDatabase
-import com.example.tommy_3tib.data.entity.MoodEntity
 import com.example.tommy_3tib.databinding.ActivityMoodFormBinding
+import com.example.tommy_3tib.network.MoodRequest
+import com.example.tommy_3tib.network.SupabaseClient
+import com.example.tommy_3tib.network.pastikanSukses
+import com.example.tommy_3tib.network.pesanError
 import kotlinx.coroutines.launch
+import kotlin.coroutines.cancellation.CancellationException
 
 class MoodFormActivity : AppCompatActivity() {
 
+    companion object {
+        const val EXTRA_ID = "extra_id"
+        const val EXTRA_EMOJI = "extra_emoji"
+        const val EXTRA_TITLE = "extra_title"
+        const val EXTRA_NOTE = "extra_note"
+        const val EXTRA_TAGS = "extra_tags"
+    }
+
     private lateinit var binding: ActivityMoodFormBinding
-    private lateinit var db: AppDatabase
+    private var editId = -1L
 
     private class PilihanMood(
         val emoji: String,
@@ -51,6 +63,16 @@ class MoodFormActivity : AppCompatActivity() {
         else -> null
     }
 
+    private fun chipIdDariEmoji(emoji: String): Int = when (emoji) {
+        "😊" -> R.id.chipSenang
+        "😌" -> R.id.chipTenang
+        "😐" -> R.id.chipBiasa
+        "😰" -> R.id.chipCemas
+        "😔" -> R.id.chipSedih
+        "😴" -> R.id.chipLelah
+        else -> View.NO_ID
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -64,43 +86,74 @@ class MoodFormActivity : AppCompatActivity() {
             insets
         }
 
-        db = AppDatabase.getInstance(this)
         binding.toolbar.setNavigationOnClickListener { finish() }
 
-        binding.btnSaveNote.setOnClickListener {
-            val pilihan = pilihanDari(binding.chipGroupMood.checkedChipId)
-            val title = binding.etTitle.text.toString().trim()
-            val content = binding.etContent.text.toString().trim()
-            val tags = binding.etTags.text.toString().trim()
+        editId = intent.getLongExtra(EXTRA_ID, -1L)
+        if (editId != -1L) isiFormUntukEdit()
 
-            if (pilihan == null || title.isBlank() || content.isBlank()) {
-                Toast.makeText(
-                    this, "Pilih mood, lalu isi judul dan cerita!", Toast.LENGTH_SHORT
-                ).show()
-                return@setOnClickListener
-            }
+        binding.btnSaveNote.setOnClickListener { simpan() }
+    }
 
-            binding.btnSaveNote.isEnabled = false
+    private fun isiFormUntukEdit() {
+        binding.toolbar.title = "Edit Catatan"
+        binding.btnSaveNote.text = "Simpan Perubahan"
+        binding.etTitle.setText(intent.getStringExtra(EXTRA_TITLE))
+        binding.etContent.setText(intent.getStringExtra(EXTRA_NOTE))
+        binding.etTags.setText(intent.getStringExtra(EXTRA_TAGS))
 
-            lifecycleScope.launch {
-                try {
-                    db.moodDao().insert(
-                        MoodEntity(
-                            emoji = pilihan.emoji,
-                            moodTitle = title,
-                            moodLabel = pilihan.label,
-                            note = content,
-                            tags = tags,
-                            suggestion = pilihan.saran
-                        )
-                    )
-                    finish()
-                } catch (e: Exception) {
-                    binding.btnSaveNote.isEnabled = true
-                    Toast.makeText(
-                        this@MoodFormActivity, "Gagal menyimpan catatan", Toast.LENGTH_SHORT
-                    ).show()
+        val chipId = chipIdDariEmoji(intent.getStringExtra(EXTRA_EMOJI).orEmpty())
+        if (chipId != View.NO_ID) binding.chipGroupMood.check(chipId)
+    }
+
+    private fun simpan() {
+        val pilihan = pilihanDari(binding.chipGroupMood.checkedChipId)
+        val title = binding.etTitle.text.toString().trim()
+        val content = binding.etContent.text.toString().trim()
+        val tags = binding.etTags.text.toString().trim()
+
+        if (pilihan == null || title.isBlank() || content.isBlank()) {
+            Toast.makeText(
+                this, "Pilih mood, lalu isi judul dan cerita!", Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
+        if (!SupabaseClient.isConfigured) {
+            Toast.makeText(
+                this, "Supabase belum dikonfigurasi di local.properties", Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
+        val username = getSharedPreferences("user_pref", MODE_PRIVATE)
+            .getString("username", "Pengguna") ?: "Pengguna"
+
+        val body = MoodRequest(
+            username = username,
+            emoji = pilihan.emoji,
+            moodTitle = title,
+            moodLabel = pilihan.label,
+            note = content,
+            tags = tags,
+            suggestion = pilihan.saran
+        )
+
+        binding.btnSaveNote.isEnabled = false
+
+        lifecycleScope.launch {
+            try {
+                val response = if (editId == -1L) {
+                    SupabaseClient.api.createMood(body)
+                } else {
+                    SupabaseClient.api.updateMood("eq.$editId", body)
                 }
+                response.pastikanSukses()
+                finish()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                binding.btnSaveNote.isEnabled = true
+                Toast.makeText(this@MoodFormActivity, pesanError(e), Toast.LENGTH_SHORT).show()
             }
         }
     }

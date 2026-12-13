@@ -6,13 +6,14 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.example.tommy_3tib.data.MoodFormat
-import com.example.tommy_3tib.data.entity.MoodEntity
 import com.example.tommy_3tib.databinding.ItemRiwayatBinding
+import com.example.tommy_3tib.network.MoodDto
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class RiwayatAdapter(
-    private val moods: List<MoodEntity>,
-    private val onDelete: (MoodEntity) -> Unit
+    private val moods: List<MoodDto>,
+    private val onEdit: (MoodDto) -> Unit,
+    private val onDelete: (MoodDto) -> Unit
 ) : RecyclerView.Adapter<RiwayatAdapter.RiwayatViewHolder>() {
 
     class RiwayatViewHolder(val binding: ItemRiwayatBinding) :
@@ -42,9 +43,7 @@ class RiwayatAdapter(
                 Toast.makeText(root.context, mood.moodTitle, Toast.LENGTH_SHORT).show()
             }
 
-            btnEdit.setOnClickListener {
-                Toast.makeText(root.context, "Edit ditekan", Toast.LENGTH_SHORT).show()
-            }
+            btnEdit.setOnClickListener { onEdit(mood) }
 
             btnHapus.setOnClickListener {
                 MaterialAlertDialogBuilder(root.context)

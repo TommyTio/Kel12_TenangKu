@@ -2,6 +2,7 @@ package com.example.tommy_3tib.data
 
 import java.time.Instant
 import java.time.LocalDate
+import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -22,6 +23,13 @@ object MoodFormat {
         }
         return "$hari • ${waktu.format(jamFormat)} WIB"
     }
+
+    fun formatDate(createdAt: String): String =
+        try {
+            formatDate(OffsetDateTime.parse(createdAt).toInstant().toEpochMilli())
+        } catch (e: Exception) {
+            createdAt
+        }
 
     fun tagList(tags: String): List<String> =
         tags.split(",")

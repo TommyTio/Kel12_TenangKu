@@ -9,7 +9,6 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.tommy_3tib.R
 import com.example.tommy_3tib.databinding.ActivityJelajahBinding
 import com.google.android.material.tabs.TabLayoutMediator
-
 class JelajahActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityJelajahBinding
@@ -33,6 +32,7 @@ class JelajahActivity : AppCompatActivity() {
 
         val tabsAdapter = JelajahTabsAdapter(this)
         binding.viewPager.adapter = tabsAdapter
+        binding.viewPager.offscreenPageLimit = 2
 
         TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
             when (position) {
@@ -49,11 +49,14 @@ class JelajahActivity : AppCompatActivity() {
                 2 -> {
                     tab.text = "Aktivitas"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_aktivitas)
-                    val badge = tab.getOrCreateBadge()
-                    badge.isVisible = true
-                    badge.number = AktivitasData.items.size
                 }
             }
         }.attach()
+    }
+
+    fun perbaruiBadgeAktivitas(jumlah: Int) {
+        val badge = binding.tabLayout.getTabAt(2)?.getOrCreateBadge() ?: return
+        badge.isVisible = true
+        if (jumlah > 0) badge.number = jumlah else badge.clearNumber()
     }
 }

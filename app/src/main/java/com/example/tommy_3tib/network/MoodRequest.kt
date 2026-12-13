@@ -1,0 +1,13 @@
+package com.example.tommy_3tib.network
+
+import com.google.gson.annotations.SerializedName
+
+data class MoodRequest(
+    val username: String,
+    val emoji: String,
+    @SerializedName("mood_title") val moodTitle: String,
+    @SerializedName("mood_label") val moodLabel: String,
+    val note: String,
+    val tags: String,
+    val suggestion: String
+)
