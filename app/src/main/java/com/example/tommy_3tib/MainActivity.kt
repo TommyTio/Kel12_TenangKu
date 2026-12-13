@@ -11,6 +11,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.tommy_3tib.databinding.ActivityMainBinding
+import com.example.tommy_3tib.insight.InsightFragment
+import com.example.tommy_3tib.perawatan.PerawatanFragment
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -50,6 +52,14 @@ class MainActivity : AppCompatActivity() {
                 }
                 R.id.riwayat -> {
                     replaceFragment(RiwayatFragment())
+                    true
+                }
+                R.id.insight -> {
+                    replaceFragment(InsightFragment())
+                    true
+                }
+                R.id.perawatan -> {
+                    replaceFragment(PerawatanFragment())
                     true
                 }
                 R.id.bantuan -> {

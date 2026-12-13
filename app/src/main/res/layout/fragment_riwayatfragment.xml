@@ -30,11 +30,37 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:fontFamily="@font/pjakartaregular"
-            android:text="Ketuk salah satu catatan untuk melihat detailnya."
+            android:text="Cari, saring, dan tandai catatan penting dengan bintang."
             android:textColor="#5C6B61"
             android:textSize="14sp" />
+
+        <!-- Fitur 2: Pencarian kata kunci (judul, isi, tag) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilCari"
+            style="?attr/textInputOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Cari judul, isi, atau tag"
+            app:boxCornerRadiusBottomEnd="16dp"
+            app:boxCornerRadiusBottomStart="16dp"
+            app:boxCornerRadiusTopEnd="16dp"
+            app:boxCornerRadiusTopStart="16dp"
+            app:endIconMode="clear_text"
+            app:startIconDrawable="@drawable/ic_search">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etCari"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textColor="#1E2B22" />
+        </com.google.android.material.textfield.TextInputLayout>
     </LinearLayout>
 
+    <!-- Fitur 2 & 5: Filter kategori mood + Favorit -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -59,6 +85,18 @@
                 android:layout_height="wrap_content"
                 android:checked="true"
                 android:text="Semua"
+                android:textColor="@color/chip_text_color"
+                app:checkedIconTint="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_bg_color"
+                app:chipStrokeColor="#D5DDD7"
+                app:chipStrokeWidth="1dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFavorit"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="★ Favorit"
                 android:textColor="@color/chip_text_color"
                 app:checkedIconTint="#FFFFFF"
                 app:chipBackgroundColor="@color/chip_bg_color"
@@ -95,6 +133,30 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Cemas"
+                android:textColor="@color/chip_text_color"
+                app:checkedIconTint="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_bg_color"
+                app:chipStrokeColor="#D5DDD7"
+                app:chipStrokeWidth="1dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSedih"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sedih"
+                android:textColor="@color/chip_text_color"
+                app:checkedIconTint="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_bg_color"
+                app:chipStrokeColor="#D5DDD7"
+                app:chipStrokeWidth="1dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipLelah"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Lelah"
                 android:textColor="@color/chip_text_color"
                 app:checkedIconTint="#FFFFFF"
                 app:chipBackgroundColor="@color/chip_bg_color"

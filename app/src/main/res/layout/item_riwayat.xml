@@ -75,6 +75,15 @@
                     android:text="Label"
                     android:textColor="#3E6B4D"
                     android:textSize="12sp" />
+
+                <ImageButton
+                    android:id="@+id/btnFavorit"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Tandai sebagai favorit"
+                    android:src="@drawable/ic_star_border" />
             </LinearLayout>
 
             <TextView

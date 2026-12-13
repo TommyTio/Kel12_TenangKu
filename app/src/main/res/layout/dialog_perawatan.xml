@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="24dp">
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="?attr/textInputOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nama aktivitas (mis. Minum air putih)">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etNamaAktivitas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapSentences"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chipGroupKategori"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipKatFisik"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Fisik"
+            android:textColor="@color/chip_text_color"
+            app:checkedIconTint="#FFFFFF"
+            app:chipBackgroundColor="@color/chip_bg_color" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipKatPikiran"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pikiran"
+            android:textColor="@color/chip_text_color"
+            app:checkedIconTint="#FFFFFF"
+            app:chipBackgroundColor="@color/chip_bg_color" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipKatSosial"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sosial"
+            android:textColor="@color/chip_text_color"
+            app:checkedIconTint="#FFFFFF"
+            app:chipBackgroundColor="@color/chip_bg_color" />
+    </com.google.android.material.chip.ChipGroup>
+</LinearLayout>

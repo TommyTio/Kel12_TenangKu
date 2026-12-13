@@ -1,6 +1,11 @@
 package com.example.tommy_3tib
 
 import android.os.Bundle
+import com.google.android.material.chip.Chip
+import androidx.core.widget.doAfterTextChanged
+import androidx.core.content.ContextCompat
+import android.graphics.Color
+import android.content.res.ColorStateList
 import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -92,6 +97,55 @@ class MoodFormActivity : AppCompatActivity() {
         if (editId != -1L) isiFormUntukEdit()
 
         binding.btnSaveNote.setOnClickListener { simpan() }
+        siapkanTagCepat()
+    }
+
+    // ===== Fitur 7: Tag Aktivitas - label cepat =====
+    private val tagCepat = listOf("Keluarga", "Pertemanan", "Pekerjaan", "Kuliah", "Kesehatan", "Diri Sendiri")
+    private var sinkronTag = false
+
+    private fun siapkanTagCepat() {
+        tagCepat.forEach { tag ->
+            val chip = Chip(this).apply {
+                text = tag
+                isCheckable = true
+                isCheckedIconVisible = true
+                setTextColor(ContextCompat.getColorStateList(context, R.color.chip_text_color))
+                chipBackgroundColor = ContextCompat.getColorStateList(context, R.color.chip_bg_color)
+                checkedIconTint = ColorStateList.valueOf(Color.WHITE)
+                setOnCheckedChangeListener { _, checked -> if (!sinkronTag) ubahTag(tag, checked) }
+            }
+            binding.chipGroupTagCepat.addView(chip)
+        }
+        sinkronkanChipTag()
+        binding.etTags.doAfterTextChanged { sinkronkanChipTag() }
+    }
+
+    private fun tagSaatIni(): MutableList<String> =
+        binding.etTags.text.toString().split(",")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .toMutableList()
+
+    private fun ubahTag(tag: String, tambah: Boolean) {
+        val daftar = tagSaatIni()
+        daftar.removeAll { it.equals(tag, ignoreCase = true) }
+        if (tambah) daftar.add(tag)
+        sinkronTag = true
+        binding.etTags.setText(daftar.joinToString(", "))
+        binding.etTags.setSelection(binding.etTags.text?.length ?: 0)
+        sinkronTag = false
+    }
+
+    private fun sinkronkanChipTag() {
+        if (sinkronTag) return
+        val daftar = tagSaatIni().map { it.lowercase() }
+        sinkronTag = true
+        for (i in 0 until binding.chipGroupTagCepat.childCount) {
+            val chip = binding.chipGroupTagCepat.getChildAt(i) as Chip
+            chip.isChecked = chip.text.toString().lowercase() in daftar
+        }
+        sinkronTag = false
     }
 
     private fun isiFormUntukEdit() {

@@ -9,6 +9,14 @@
         android:icon="@drawable/ic_riwayat"
         android:title="Riwayat" />
     <item
+        android:id="@+id/insight"
+        android:icon="@drawable/ic_insight"
+        android:title="Insight" />
+    <item
+        android:id="@+id/perawatan"
+        android:icon="@drawable/ic_perawatan"
+        android:title="Rawat Diri" />
+    <item
         android:id="@+id/bantuan"
         android:icon="@drawable/ic_bantuan"
         android:title="Bantuan" />

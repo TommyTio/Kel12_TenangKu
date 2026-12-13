@@ -11,5 +11,6 @@ data class MoodDto(
     val note: String = "",
     val tags: String = "",
     val suggestion: String = "",
+    @SerializedName("is_favorite") val isFavorite: Boolean = false,
     @SerializedName("created_at") val createdAt: String = ""
 )

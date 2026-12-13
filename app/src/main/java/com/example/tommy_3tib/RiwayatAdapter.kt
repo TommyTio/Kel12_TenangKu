@@ -13,7 +13,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 class RiwayatAdapter(
     private val moods: List<MoodDto>,
     private val onEdit: (MoodDto) -> Unit,
-    private val onDelete: (MoodDto) -> Unit
+    private val onDelete: (MoodDto) -> Unit,
+    private val onFavorit: (MoodDto) -> Unit = {}
 ) : RecyclerView.Adapter<RiwayatAdapter.RiwayatViewHolder>() {
 
     class RiwayatViewHolder(val binding: ItemRiwayatBinding) :
@@ -38,6 +39,14 @@ class RiwayatAdapter(
             tvNote.text = mood.note
             tvTags.text = tags.joinToString("  ") { "#$it" }
             tvTags.visibility = if (tags.isEmpty()) View.GONE else View.VISIBLE
+
+            // Fitur 5: Catatan Favorit
+            btnFavorit.setImageResource(
+                if (mood.isFavorite) R.drawable.ic_star else R.drawable.ic_star_border
+            )
+            btnFavorit.contentDescription =
+                if (mood.isFavorite) "Hapus dari favorit" else "Tandai sebagai favorit"
+            btnFavorit.setOnClickListener { onFavorit(mood) }
 
             root.setOnClickListener {
                 Toast.makeText(root.context, mood.moodTitle, Toast.LENGTH_SHORT).show()

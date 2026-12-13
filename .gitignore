@@ -23,3 +23,6 @@ skills-lock.json
 
 # Backup perbaikan sebelumnya
 _backup_sebelum_perbaikan/
+
+# File sementara (boleh dihapus)
+_claude_tmp/
